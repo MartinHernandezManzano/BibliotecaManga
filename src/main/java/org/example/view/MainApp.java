@@ -45,7 +45,7 @@ public class MainApp extends Application {
     }
 
     // cada método construye el contenido de su pestaña
-    // de momento devuelven un placeholder — los rellenamos luego
+    
     private VBox construirTabLibros() {
 
         // ── TABLA ──────────────────────────────────────────────
