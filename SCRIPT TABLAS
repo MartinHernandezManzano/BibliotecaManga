@@ -1,0 +1,293 @@
+-- ============================================
+-- CREACIÓN DE TABLAS
+-- ============================================
+DROP TABLE PRESTAMO;
+DROP TABLE LIBRO;
+DROP TABLE USUARIO;
+CREATE TABLE LIBRO (
+    id               NUMBER PRIMARY KEY,
+    titulo           VARCHAR2(100) NOT NULL,
+    autor            VARCHAR2(100) NOT NULL,
+    genero           VARCHAR2(50),
+    anio_publicacion NUMBER,
+    disponible       NUMBER(1) DEFAULT 1
+);
+
+CREATE TABLE USUARIO (
+    id     NUMBER PRIMARY KEY,
+    nombre VARCHAR2(100) NOT NULL,
+    email  VARCHAR2(100)
+);
+
+CREATE TABLE PRESTAMO (
+    id               NUMBER PRIMARY KEY,
+    id_libro         NUMBER REFERENCES LIBRO(id),
+    id_usuario       NUMBER REFERENCES USUARIO(id),
+    fecha_prestamo   DATE,
+    fecha_devolucion DATE
+);
+
+-- ============================================
+-- INSERTS — NARUTO (72 tomos, Masashi Kishimoto)
+-- ============================================
+
+INSERT INTO LIBRO VALUES (1,  'Naruto nº 01',  'Masashi Kishimoto', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (2,  'Naruto nº 02',  'Masashi Kishimoto', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (3,  'Naruto nº 03',  'Masashi Kishimoto', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (4,  'Naruto nº 04',  'Masashi Kishimoto', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (5,  'Naruto nº 05',  'Masashi Kishimoto', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (6,  'Naruto nº 06',  'Masashi Kishimoto', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (7,  'Naruto nº 07',  'Masashi Kishimoto', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (8,  'Naruto nº 08',  'Masashi Kishimoto', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (9,  'Naruto nº 09',  'Masashi Kishimoto', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (10, 'Naruto nº 10',  'Masashi Kishimoto', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (11, 'Naruto nº 11',  'Masashi Kishimoto', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (12, 'Naruto nº 12',  'Masashi Kishimoto', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (13, 'Naruto nº 13',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (14, 'Naruto nº 14',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (15, 'Naruto nº 15',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (16, 'Naruto nº 16',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (17, 'Naruto nº 17',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (18, 'Naruto nº 18',  'Masashi Kishimoto', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (19, 'Naruto nº 19',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (20, 'Naruto nº 20',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (21, 'Naruto nº 21',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (22, 'Naruto nº 22',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (23, 'Naruto nº 23',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (24, 'Naruto nº 24',  'Masashi Kishimoto', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (25, 'Naruto nº 25',  'Masashi Kishimoto', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (26, 'Naruto nº 26',  'Masashi Kishimoto', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (27, 'Naruto nº 27',  'Masashi Kishimoto', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (28, 'Naruto nº 28',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (29, 'Naruto nº 29',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (30, 'Naruto nº 30',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (31, 'Naruto nº 31',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (32, 'Naruto nº 32',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (33, 'Naruto nº 33',  'Masashi Kishimoto', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (34, 'Naruto nº 34',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (35, 'Naruto nº 35',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (36, 'Naruto nº 36',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (37, 'Naruto nº 37',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (38, 'Naruto nº 38',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (39, 'Naruto nº 39',  'Masashi Kishimoto', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (40, 'Naruto nº 40',  'Masashi Kishimoto', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (41, 'Naruto nº 41',  'Masashi Kishimoto', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (42, 'Naruto nº 42',  'Masashi Kishimoto', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (43, 'Naruto nº 43',  'Masashi Kishimoto', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (44, 'Naruto nº 44',  'Masashi Kishimoto', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (45, 'Naruto nº 45',  'Masashi Kishimoto', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (46, 'Naruto nº 46',  'Masashi Kishimoto', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (47, 'Naruto nº 47',  'Masashi Kishimoto', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (48, 'Naruto nº 48',  'Masashi Kishimoto', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (49, 'Naruto nº 49',  'Masashi Kishimoto', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (50, 'Naruto nº 50',  'Masashi Kishimoto', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (51, 'Naruto nº 51',  'Masashi Kishimoto', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (52, 'Naruto nº 52',  'Masashi Kishimoto', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (53, 'Naruto nº 53',  'Masashi Kishimoto', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (54, 'Naruto nº 54',  'Masashi Kishimoto', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (55, 'Naruto nº 55',  'Masashi Kishimoto', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (56, 'Naruto nº 56',  'Masashi Kishimoto', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (57, 'Naruto nº 57',  'Masashi Kishimoto', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (58, 'Naruto nº 58',  'Masashi Kishimoto', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (59, 'Naruto nº 59',  'Masashi Kishimoto', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (60, 'Naruto nº 60',  'Masashi Kishimoto', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (61, 'Naruto nº 61',  'Masashi Kishimoto', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (62, 'Naruto nº 62',  'Masashi Kishimoto', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (63, 'Naruto nº 63',  'Masashi Kishimoto', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (64, 'Naruto nº 64',  'Masashi Kishimoto', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (65, 'Naruto nº 65',  'Masashi Kishimoto', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (66, 'Naruto nº 66',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (67, 'Naruto nº 67',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (68, 'Naruto nº 68',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (69, 'Naruto nº 69',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (70, 'Naruto nº 70',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (71, 'Naruto nº 71',  'Masashi Kishimoto', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (72, 'Naruto nº 72',  'Masashi Kishimoto', 'Manga Shonen', 2015, 1);
+
+-- ============================================
+-- INSERTS — ONE PIECE (114 tomos, Eiichiro Oda)
+-- ============================================
+
+INSERT INTO LIBRO VALUES (73,  'One Piece nº 001', 'Eiichiro Oda', 'Manga Shonen', 1997, 1);
+INSERT INTO LIBRO VALUES (74,  'One Piece nº 002', 'Eiichiro Oda', 'Manga Shonen', 1997, 1);
+INSERT INTO LIBRO VALUES (75,  'One Piece nº 003', 'Eiichiro Oda', 'Manga Shonen', 1998, 1);
+INSERT INTO LIBRO VALUES (76,  'One Piece nº 004', 'Eiichiro Oda', 'Manga Shonen', 1998, 1);
+INSERT INTO LIBRO VALUES (77,  'One Piece nº 005', 'Eiichiro Oda', 'Manga Shonen', 1998, 1);
+INSERT INTO LIBRO VALUES (78,  'One Piece nº 006', 'Eiichiro Oda', 'Manga Shonen', 1998, 1);
+INSERT INTO LIBRO VALUES (79,  'One Piece nº 007', 'Eiichiro Oda', 'Manga Shonen', 1999, 1);
+INSERT INTO LIBRO VALUES (80,  'One Piece nº 008', 'Eiichiro Oda', 'Manga Shonen', 1999, 1);
+INSERT INTO LIBRO VALUES (81,  'One Piece nº 009', 'Eiichiro Oda', 'Manga Shonen', 1999, 1);
+INSERT INTO LIBRO VALUES (82,  'One Piece nº 010', 'Eiichiro Oda', 'Manga Shonen', 1999, 1);
+INSERT INTO LIBRO VALUES (83,  'One Piece nº 011', 'Eiichiro Oda', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (84,  'One Piece nº 012', 'Eiichiro Oda', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (85,  'One Piece nº 013', 'Eiichiro Oda', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (86,  'One Piece nº 014', 'Eiichiro Oda', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (87,  'One Piece nº 015', 'Eiichiro Oda', 'Manga Shonen', 2000, 1);
+INSERT INTO LIBRO VALUES (88,  'One Piece nº 016', 'Eiichiro Oda', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (89,  'One Piece nº 017', 'Eiichiro Oda', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (90,  'One Piece nº 018', 'Eiichiro Oda', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (91,  'One Piece nº 019', 'Eiichiro Oda', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (92,  'One Piece nº 020', 'Eiichiro Oda', 'Manga Shonen', 2001, 1);
+INSERT INTO LIBRO VALUES (93,  'One Piece nº 021', 'Eiichiro Oda', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (94,  'One Piece nº 022', 'Eiichiro Oda', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (95,  'One Piece nº 023', 'Eiichiro Oda', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (96,  'One Piece nº 024', 'Eiichiro Oda', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (97,  'One Piece nº 025', 'Eiichiro Oda', 'Manga Shonen', 2002, 1);
+INSERT INTO LIBRO VALUES (98,  'One Piece nº 026', 'Eiichiro Oda', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (99,  'One Piece nº 027', 'Eiichiro Oda', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (100, 'One Piece nº 028', 'Eiichiro Oda', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (101, 'One Piece nº 029', 'Eiichiro Oda', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (102, 'One Piece nº 030', 'Eiichiro Oda', 'Manga Shonen', 2003, 1);
+INSERT INTO LIBRO VALUES (103, 'One Piece nº 031', 'Eiichiro Oda', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (104, 'One Piece nº 032', 'Eiichiro Oda', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (105, 'One Piece nº 033', 'Eiichiro Oda', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (106, 'One Piece nº 034', 'Eiichiro Oda', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (107, 'One Piece nº 035', 'Eiichiro Oda', 'Manga Shonen', 2004, 1);
+INSERT INTO LIBRO VALUES (108, 'One Piece nº 036', 'Eiichiro Oda', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (109, 'One Piece nº 037', 'Eiichiro Oda', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (110, 'One Piece nº 038', 'Eiichiro Oda', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (111, 'One Piece nº 039', 'Eiichiro Oda', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (112, 'One Piece nº 040', 'Eiichiro Oda', 'Manga Shonen', 2005, 1);
+INSERT INTO LIBRO VALUES (113, 'One Piece nº 041', 'Eiichiro Oda', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (114, 'One Piece nº 042', 'Eiichiro Oda', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (115, 'One Piece nº 043', 'Eiichiro Oda', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (116, 'One Piece nº 044', 'Eiichiro Oda', 'Manga Shonen', 2006, 1);
+INSERT INTO LIBRO VALUES (117, 'One Piece nº 045', 'Eiichiro Oda', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (118, 'One Piece nº 046', 'Eiichiro Oda', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (119, 'One Piece nº 047', 'Eiichiro Oda', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (120, 'One Piece nº 048', 'Eiichiro Oda', 'Manga Shonen', 2007, 1);
+INSERT INTO LIBRO VALUES (121, 'One Piece nº 049', 'Eiichiro Oda', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (122, 'One Piece nº 050', 'Eiichiro Oda', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (123, 'One Piece nº 051', 'Eiichiro Oda', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (124, 'One Piece nº 052', 'Eiichiro Oda', 'Manga Shonen', 2008, 1);
+INSERT INTO LIBRO VALUES (125, 'One Piece nº 053', 'Eiichiro Oda', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (126, 'One Piece nº 054', 'Eiichiro Oda', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (127, 'One Piece nº 055', 'Eiichiro Oda', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (128, 'One Piece nº 056', 'Eiichiro Oda', 'Manga Shonen', 2009, 1);
+INSERT INTO LIBRO VALUES (129, 'One Piece nº 057', 'Eiichiro Oda', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (130, 'One Piece nº 058', 'Eiichiro Oda', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (131, 'One Piece nº 059', 'Eiichiro Oda', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (132, 'One Piece nº 060', 'Eiichiro Oda', 'Manga Shonen', 2010, 1);
+INSERT INTO LIBRO VALUES (133, 'One Piece nº 061', 'Eiichiro Oda', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (134, 'One Piece nº 062', 'Eiichiro Oda', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (135, 'One Piece nº 063', 'Eiichiro Oda', 'Manga Shonen', 2011, 1);
+INSERT INTO LIBRO VALUES (136, 'One Piece nº 064', 'Eiichiro Oda', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (137, 'One Piece nº 065', 'Eiichiro Oda', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (138, 'One Piece nº 066', 'Eiichiro Oda', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (139, 'One Piece nº 067', 'Eiichiro Oda', 'Manga Shonen', 2012, 1);
+INSERT INTO LIBRO VALUES (140, 'One Piece nº 068', 'Eiichiro Oda', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (141, 'One Piece nº 069', 'Eiichiro Oda', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (142, 'One Piece nº 070', 'Eiichiro Oda', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (143, 'One Piece nº 071', 'Eiichiro Oda', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (144, 'One Piece nº 072', 'Eiichiro Oda', 'Manga Shonen', 2013, 1);
+INSERT INTO LIBRO VALUES (145, 'One Piece nº 073', 'Eiichiro Oda', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (146, 'One Piece nº 074', 'Eiichiro Oda', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (147, 'One Piece nº 075', 'Eiichiro Oda', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (148, 'One Piece nº 076', 'Eiichiro Oda', 'Manga Shonen', 2014, 1);
+INSERT INTO LIBRO VALUES (149, 'One Piece nº 077', 'Eiichiro Oda', 'Manga Shonen', 2015, 1);
+INSERT INTO LIBRO VALUES (150, 'One Piece nº 078', 'Eiichiro Oda', 'Manga Shonen', 2015, 1);
+INSERT INTO LIBRO VALUES (151, 'One Piece nº 079', 'Eiichiro Oda', 'Manga Shonen', 2015, 1);
+INSERT INTO LIBRO VALUES (152, 'One Piece nº 080', 'Eiichiro Oda', 'Manga Shonen', 2015, 1);
+INSERT INTO LIBRO VALUES (153, 'One Piece nº 081', 'Eiichiro Oda', 'Manga Shonen', 2016, 1);
+INSERT INTO LIBRO VALUES (154, 'One Piece nº 082', 'Eiichiro Oda', 'Manga Shonen', 2016, 1);
+INSERT INTO LIBRO VALUES (155, 'One Piece nº 083', 'Eiichiro Oda', 'Manga Shonen', 2016, 1);
+INSERT INTO LIBRO VALUES (156, 'One Piece nº 084', 'Eiichiro Oda', 'Manga Shonen', 2016, 1);
+INSERT INTO LIBRO VALUES (157, 'One Piece nº 085', 'Eiichiro Oda', 'Manga Shonen', 2017, 1);
+INSERT INTO LIBRO VALUES (158, 'One Piece nº 086', 'Eiichiro Oda', 'Manga Shonen', 2017, 1);
+INSERT INTO LIBRO VALUES (159, 'One Piece nº 087', 'Eiichiro Oda', 'Manga Shonen', 2017, 1);
+INSERT INTO LIBRO VALUES (160, 'One Piece nº 088', 'Eiichiro Oda', 'Manga Shonen', 2017, 1);
+INSERT INTO LIBRO VALUES (161, 'One Piece nº 089', 'Eiichiro Oda', 'Manga Shonen', 2018, 1);
+INSERT INTO LIBRO VALUES (162, 'One Piece nº 090', 'Eiichiro Oda', 'Manga Shonen', 2018, 1);
+INSERT INTO LIBRO VALUES (163, 'One Piece nº 091', 'Eiichiro Oda', 'Manga Shonen', 2018, 1);
+INSERT INTO LIBRO VALUES (164, 'One Piece nº 092', 'Eiichiro Oda', 'Manga Shonen', 2019, 1);
+INSERT INTO LIBRO VALUES (165, 'One Piece nº 093', 'Eiichiro Oda', 'Manga Shonen', 2019, 1);
+INSERT INTO LIBRO VALUES (166, 'One Piece nº 094', 'Eiichiro Oda', 'Manga Shonen', 2019, 1);
+INSERT INTO LIBRO VALUES (167, 'One Piece nº 095', 'Eiichiro Oda', 'Manga Shonen', 2019, 1);
+INSERT INTO LIBRO VALUES (168, 'One Piece nº 096', 'Eiichiro Oda', 'Manga Shonen', 2020, 1);
+INSERT INTO LIBRO VALUES (169, 'One Piece nº 097', 'Eiichiro Oda', 'Manga Shonen', 2020, 1);
+INSERT INTO LIBRO VALUES (170, 'One Piece nº 098', 'Eiichiro Oda', 'Manga Shonen', 2020, 1);
+INSERT INTO LIBRO VALUES (171, 'One Piece nº 099', 'Eiichiro Oda', 'Manga Shonen', 2020, 1);
+INSERT INTO LIBRO VALUES (172, 'One Piece nº 100', 'Eiichiro Oda', 'Manga Shonen', 2021, 1);
+INSERT INTO LIBRO VALUES (173, 'One Piece nº 101', 'Eiichiro Oda', 'Manga Shonen', 2021, 1);
+INSERT INTO LIBRO VALUES (174, 'One Piece nº 102', 'Eiichiro Oda', 'Manga Shonen', 2022, 1);
+INSERT INTO LIBRO VALUES (175, 'One Piece nº 103', 'Eiichiro Oda', 'Manga Shonen', 2022, 1);
+INSERT INTO LIBRO VALUES (176, 'One Piece nº 104', 'Eiichiro Oda', 'Manga Shonen', 2022, 1);
+INSERT INTO LIBRO VALUES (177, 'One Piece nº 105', 'Eiichiro Oda', 'Manga Shonen', 2022, 1);
+INSERT INTO LIBRO VALUES (178, 'One Piece nº 106', 'Eiichiro Oda', 'Manga Shonen', 2023, 1);
+INSERT INTO LIBRO VALUES (179, 'One Piece nº 107', 'Eiichiro Oda', 'Manga Shonen', 2023, 1);
+INSERT INTO LIBRO VALUES (180, 'One Piece nº 108', 'Eiichiro Oda', 'Manga Shonen', 2023, 1);
+INSERT INTO LIBRO VALUES (181, 'One Piece nº 109', 'Eiichiro Oda', 'Manga Shonen', 2023, 1);
+INSERT INTO LIBRO VALUES (182, 'One Piece nº 110', 'Eiichiro Oda', 'Manga Shonen', 2024, 1);
+INSERT INTO LIBRO VALUES (183, 'One Piece nº 111', 'Eiichiro Oda', 'Manga Shonen', 2024, 1);
+INSERT INTO LIBRO VALUES (184, 'One Piece nº 112', 'Eiichiro Oda', 'Manga Shonen', 2024, 1);
+INSERT INTO LIBRO VALUES (185, 'One Piece nº 113', 'Eiichiro Oda', 'Manga Shonen', 2024, 1);
+INSERT INTO LIBRO VALUES (186, 'One Piece nº 114', 'Eiichiro Oda', 'Manga Shonen', 2025, 1);
+
+-- ============================================
+-- INSERTS — DRAGON BALL (42 tomos, Akira Toriyama)
+-- ============================================
+
+INSERT INTO LIBRO VALUES (187, 'Dragon Ball nº 01', 'Akira Toriyama', 'Manga Shonen', 1985, 1);
+INSERT INTO LIBRO VALUES (188, 'Dragon Ball nº 02', 'Akira Toriyama', 'Manga Shonen', 1986, 1);
+INSERT INTO LIBRO VALUES (189, 'Dragon Ball nº 03', 'Akira Toriyama', 'Manga Shonen', 1986, 1);
+INSERT INTO LIBRO VALUES (190, 'Dragon Ball nº 04', 'Akira Toriyama', 'Manga Shonen', 1987, 1);
+INSERT INTO LIBRO VALUES (191, 'Dragon Ball nº 05', 'Akira Toriyama', 'Manga Shonen', 1987, 1);
+INSERT INTO LIBRO VALUES (192, 'Dragon Ball nº 06', 'Akira Toriyama', 'Manga Shonen', 1987, 1);
+INSERT INTO LIBRO VALUES (193, 'Dragon Ball nº 07', 'Akira Toriyama', 'Manga Shonen', 1988, 1);
+INSERT INTO LIBRO VALUES (194, 'Dragon Ball nº 08', 'Akira Toriyama', 'Manga Shonen', 1988, 1);
+INSERT INTO LIBRO VALUES (195, 'Dragon Ball nº 09', 'Akira Toriyama', 'Manga Shonen', 1988, 1);
+INSERT INTO LIBRO VALUES (196, 'Dragon Ball nº 10', 'Akira Toriyama', 'Manga Shonen', 1988, 1);
+INSERT INTO LIBRO VALUES (197, 'Dragon Ball nº 11', 'Akira Toriyama', 'Manga Shonen', 1989, 1);
+INSERT INTO LIBRO VALUES (198, 'Dragon Ball nº 12', 'Akira Toriyama', 'Manga Shonen', 1989, 1);
+INSERT INTO LIBRO VALUES (199, 'Dragon Ball nº 13', 'Akira Toriyama', 'Manga Shonen', 1989, 1);
+INSERT INTO LIBRO VALUES (200, 'Dragon Ball nº 14', 'Akira Toriyama', 'Manga Shonen', 1989, 1);
+INSERT INTO LIBRO VALUES (201, 'Dragon Ball nº 15', 'Akira Toriyama', 'Manga Shonen', 1990, 1);
+INSERT INTO LIBRO VALUES (202, 'Dragon Ball nº 16', 'Akira Toriyama', 'Manga Shonen', 1990, 1);
+INSERT INTO LIBRO VALUES (203, 'Dragon Ball nº 17', 'Akira Toriyama', 'Manga Shonen', 1990, 1);
+INSERT INTO LIBRO VALUES (204, 'Dragon Ball nº 18', 'Akira Toriyama', 'Manga Shonen', 1990, 1);
+INSERT INTO LIBRO VALUES (205, 'Dragon Ball nº 19', 'Akira Toriyama', 'Manga Shonen', 1991, 1);
+INSERT INTO LIBRO VALUES (206, 'Dragon Ball nº 20', 'Akira Toriyama', 'Manga Shonen', 1991, 1);
+INSERT INTO LIBRO VALUES (207, 'Dragon Ball nº 21', 'Akira Toriyama', 'Manga Shonen', 1991, 1);
+INSERT INTO LIBRO VALUES (208, 'Dragon Ball nº 22', 'Akira Toriyama', 'Manga Shonen', 1991, 1);
+INSERT INTO LIBRO VALUES (209, 'Dragon Ball nº 23', 'Akira Toriyama', 'Manga Shonen', 1992, 1);
+INSERT INTO LIBRO VALUES (210, 'Dragon Ball nº 24', 'Akira Toriyama', 'Manga Shonen', 1992, 1);
+INSERT INTO LIBRO VALUES (211, 'Dragon Ball nº 25', 'Akira Toriyama', 'Manga Shonen', 1992, 1);
+INSERT INTO LIBRO VALUES (212, 'Dragon Ball nº 26', 'Akira Toriyama', 'Manga Shonen', 1992, 1);
+INSERT INTO LIBRO VALUES (213, 'Dragon Ball nº 27', 'Akira Toriyama', 'Manga Shonen', 1993, 1);
+INSERT INTO LIBRO VALUES (214, 'Dragon Ball nº 28', 'Akira Toriyama', 'Manga Shonen', 1993, 1);
+INSERT INTO LIBRO VALUES (215, 'Dragon Ball nº 29', 'Akira Toriyama', 'Manga Shonen', 1993, 1);
+INSERT INTO LIBRO VALUES (216, 'Dragon Ball nº 30', 'Akira Toriyama', 'Manga Shonen', 1993, 1);
+INSERT INTO LIBRO VALUES (217, 'Dragon Ball nº 31', 'Akira Toriyama', 'Manga Shonen', 1993, 1);
+INSERT INTO LIBRO VALUES (218, 'Dragon Ball nº 32', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (219, 'Dragon Ball nº 33', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (220, 'Dragon Ball nº 34', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (221, 'Dragon Ball nº 35', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (222, 'Dragon Ball nº 36', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (223, 'Dragon Ball nº 37', 'Akira Toriyama', 'Manga Shonen', 1994, 1);
+INSERT INTO LIBRO VALUES (224, 'Dragon Ball nº 38', 'Akira Toriyama', 'Manga Shonen', 1995, 1);
+INSERT INTO LIBRO VALUES (225, 'Dragon Ball nº 39', 'Akira Toriyama', 'Manga Shonen', 1995, 1);
+INSERT INTO LIBRO VALUES (226, 'Dragon Ball nº 40', 'Akira Toriyama', 'Manga Shonen', 1995, 1);
+INSERT INTO LIBRO VALUES (227, 'Dragon Ball nº 41', 'Akira Toriyama', 'Manga Shonen', 1995, 1);
+INSERT INTO LIBRO VALUES (228, 'Dragon Ball nº 42', 'Akira Toriyama', 'Manga Shonen', 1995, 1);
+
+-- ============================================
+-- ALGUNOS USUARIOS DE EJEMPLO
+-- ============================================
+
+INSERT INTO USUARIO VALUES (1, 'Martín Hernández', 'martin@escuela.es');
+INSERT INTO USUARIO VALUES (2, 'Laura García',     'laura@escuela.es');
+INSERT INTO USUARIO VALUES (3, 'Carlos López',     'carlos@escuela.es');
+INSERT INTO USUARIO VALUES (4,  'Ana Martínez',      'ana@escuela.es');
+INSERT INTO USUARIO VALUES (5,  'Pedro López',     'pedro@escuela.es');
+INSERT INTO USUARIO VALUES (6,  'Lucía Fernández',   'lucia@escuela.es');
+INSERT INTO USUARIO VALUES (7,  'Diego Romero',      'diego@escuela.es');
+INSERT INTO USUARIO VALUES (8,  'Sara Jiménez',      'sara@escuela.es');
+INSERT INTO USUARIO VALUES (9,  'Alejandro Torres',  'alejandro@escuela.es');
+INSERT INTO USUARIO VALUES (10, 'Paula Navarro',     'paula@escuela.es');
+INSERT INTO USUARIO VALUES (11, 'Javier Moreno',     'javier@escuela.es');
+INSERT INTO USUARIO VALUES (12, 'Elena Ruiz',        'elena@escuela.es');
+INSERT INTO USUARIO VALUES (13, 'Andrés Molina',     'andres@escuela.es');
+INSERT INTO USUARIO VALUES (14, 'Isabel Ortega',     'isabel@escuela.es');
+INSERT INTO USUARIO VALUES (15, 'Rubén Castillo',    'ruben@escuela.es');
+
+COMMIT;
